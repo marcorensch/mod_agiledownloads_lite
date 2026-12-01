@@ -1,6 +1,7 @@
 # Agile Downloads lite
 
 Type: Joomla! Module
+
 Status: Legacy
 
 ## Compatibility:
