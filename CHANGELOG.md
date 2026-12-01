@@ -1,6 +1,11 @@
 # Changelog
 ## Agile Downloads (Lite)
 
+### Version 1.2.2
+#### December 2026
+- Security: Prevented path traversal outside the Joomla root directory.
+- Information: Added Outdated codebase information — Joomla 5 only with B/C plugin
+
 ### Version 1.2.0 
 #### October 2023
 - Improved PHP 8.2 compatibility

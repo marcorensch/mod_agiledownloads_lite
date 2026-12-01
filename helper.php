@@ -279,8 +279,26 @@ class ModAgileDownloadsLiteHelper {
     {
         $jinput = Factory::getApplication()->input;
         $dataJSON = $jinput->get('data', null, "RAW");
+        if (!is_string($dataJSON)) {
+            return array();
+        }
+
         $data = json_decode($dataJSON);
-        $path = JPATH_SITE . $data->path;
+        if (!is_object($data) || !isset($data->path) || !is_string($data->path) || strpos($data->path, "\0") !== false) {
+            return array();
+        }
+
+        $sitePath = realpath(JPATH_SITE);
+        if ($sitePath === false || !is_dir($sitePath)) {
+            return array();
+        }
+
+        $requestedPath = $sitePath . DIRECTORY_SEPARATOR . ltrim($data->path, '/\\');
+        $path = realpath($requestedPath);
+        $sitePathPrefix = rtrim($sitePath, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+        if ($path === false || !is_dir($path) || ($path !== $sitePath && strpos($path, $sitePathPrefix) !== 0)) {
+            return array();
+        }
 
         $filter = '.';
         $maxLevel = 1;
